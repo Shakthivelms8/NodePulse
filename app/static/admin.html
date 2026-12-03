@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Resilience panel · NodePulse</title>
+  <link rel="stylesheet" href="/static/styles.css">
+  <script type="module" src="/static/admin.js"></script>
+</head>
+<body>
+  <header><nav><strong>NodePulse</strong><a href="/">Resource monitor</a></nav></header>
+  <main>
+    <div class="heading"><h1>Resilience control panel</h1><p id="availability" class="status" role="status">Connecting…</p></div>
+    <section>
+      <h2>Current application</h2>
+      <dl>
+        <div><dt>Instance ID</dt><dd id="instance">—</dd></div>
+        <div><dt>Uptime</dt><dd id="uptime">—</dd></div>
+        <div><dt>Last health probe</dt><dd id="probe">—</dd></div>
+      </dl>
+    </section>
+    <section class="details">
+      <h2>Controlled local simulation</h2>
+      <p id="configuration">Checking simulation configuration…</p>
+      <button id="simulate" type="button" disabled>Simulate Application Crash</button>
+      <p id="progress" role="status">No simulation in progress.</p>
+    </section>
+    <section class="details">
+      <h2>Browser simulation history</h2>
+      <p>Figures cover the latest 50 simulations stored for this browser origin. Use Docker inspect for the container restart count and Docker health state.</p>
+      <dl>
+        <div><dt>Simulations requested</dt><dd id="requested">0</dd></div>
+        <div><dt>Successful recoveries</dt><dd id="recovered">0</dd></div>
+        <div><dt>Failed or timed out</dt><dd id="failed">0</dd></div>
+        <div><dt>Recovery success rate</dt><dd id="rate">—</dd></div>
+        <div><dt>Last request-to-recovery duration</dt><dd id="duration">—</dd></div>
+      </dl>
+      <h2 class="details">Event timeline</h2>
+      <ol id="timeline"></ol>
+    </section>
+  </main>
+  <dialog id="confirm-crash" aria-labelledby="confirm-title" aria-describedby="confirm-description">
+    <h2 id="confirm-title">Simulate an application crash?</h2>
+    <p id="confirm-description">NodePulse will temporarily become unavailable while Docker restarts it.</p>
+    <form method="dialog">
+      <button value="cancel" autofocus>Cancel</button>
+      <button value="confirm">Confirm crash</button>
+    </form>
+  </dialog>
+</body>
+</html>

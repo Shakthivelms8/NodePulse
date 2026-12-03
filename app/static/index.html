@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NodePulse</title>
+  <link rel="stylesheet" href="/static/styles.css">
+  <script type="module" src="/static/dashboard.js"></script>
+</head>
+<body>
+  <header><nav><strong>NodePulse</strong><a href="/admin">Resilience panel</a></nav></header>
+  <main>
+    <div class="heading"><h1>Resource monitor</h1><p id="status" class="status" role="status">Connecting…</p></div>
+    <div class="grid">
+      <section><h2>Container CPU</h2><p class="reading" id="cpu">—</p><p id="cpu-detail">Sampling CPU usage</p></section>
+      <section><h2>Container memory</h2><p class="reading" id="memory">—</p><p id="memory-detail">Cgroup usage, including accounted file cache</p></section>
+      <section><h2>Root filesystem</h2><p class="reading" id="disk">—</p><p id="disk-detail">Filesystem backing the container root</p></section>
+    </div>
+    <section class="details">
+      <h2>Application</h2>
+      <dl>
+        <div><dt>Uptime</dt><dd id="uptime">—</dd></div>
+        <div><dt>Container hostname</dt><dd id="hostname">—</dd></div>
+        <div><dt>Version</dt><dd id="version">—</dd></div>
+        <div><dt>Last metrics sample</dt><dd id="sampled-at">—</dd></div>
+      </dl>
+    </section>
+  </main>
+</body>
+</html>

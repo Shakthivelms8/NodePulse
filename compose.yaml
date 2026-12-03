@@ -1,0 +1,19 @@
+services:
+  nodepulse:
+    build: .
+    ports:
+      - "127.0.0.1:8080:8080"
+    environment:
+      ENABLE_CRASH_SIMULATION: "${ENABLE_CRASH_SIMULATION:-false}"
+    restart: unless-stopped
+    cpus: 0.5
+    mem_limit: 128m
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    logging:
+      driver: json-file
+      options:
+        max-size: "5m"
+        max-file: "3"

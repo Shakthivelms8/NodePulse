@@ -1,0 +1,39 @@
+:root {
+  color-scheme: dark;
+  font: 16px/1.55 system-ui, sans-serif;
+  background: #0b1421;
+  color: #edf3fb;
+  --muted: #aebfd4;
+  --border: #293c52;
+  --accent: #7de5bf;
+}
+* { box-sizing: border-box; }
+body { margin: 0; }
+header { border-bottom: 1px solid var(--border); background: #101d2d; }
+nav, main { width: min(1100px, calc(100% - 2rem)); margin: auto; }
+nav { display: flex; justify-content: space-between; align-items: center; padding: 1rem 0; gap: 1rem; }
+nav strong { color: var(--accent); letter-spacing: .03em; }
+a { color: var(--accent); text-underline-offset: .2em; }
+main { padding: clamp(1.75rem, 6vw, 4rem) 0; }
+h1 { font-size: clamp(2rem, 6vw, 3.5rem); letter-spacing: -.04em; line-height: 1.1; margin: 0; }
+h2 { font-size: 1.05rem; margin: 0 0 .6rem; }
+p { margin: .4rem 0; color: var(--muted); }
+.heading { display: flex; align-items: center; flex-wrap: wrap; gap: 1rem; margin-bottom: 1.5rem; }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: 1rem; }
+section { background: #132134; border: 1px solid var(--border); border-radius: .8rem; padding: 1.25rem; }
+.details { margin-top: 1rem; }
+.reading { font-size: clamp(1.5rem, 4vw, 2.25rem); color: #edf3fb; font-variant-numeric: tabular-nums; font-weight: 650; }
+.status { width: fit-content; border: 1px solid var(--border); padding: .25rem .65rem; border-radius: .5rem; }
+.status[data-state="up"] { color: var(--accent); }
+.status[data-state="down"] { color: #ffc093; }
+dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: .75rem 1.25rem; margin: 0; }
+dt { color: var(--muted); }
+dd { margin: 0; overflow-wrap: anywhere; }
+button { font: inherit; font-weight: 650; border: 0; border-radius: .4rem; padding: .55rem .9rem; background: #ffc093; color: #20130b; cursor: pointer; }
+button:disabled { opacity: .55; cursor: default; }
+dialog { max-width: min(28rem, calc(100% - 2rem)); padding: 1.25rem; border: 1px solid var(--border); border-radius: .8rem; background: #132134; color: inherit; }
+dialog::backdrop { background: #050b14bb; }
+dialog form { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: .5rem; margin-top: 1rem; }
+dialog button[value="cancel"] { background: #293c52; color: inherit; }
+ol { padding-left: 1.3rem; margin-bottom: 0; }
+li { margin-bottom: .4rem; }
